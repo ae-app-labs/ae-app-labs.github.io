@@ -27,33 +27,34 @@
 }
 
 // Wide decorative SVGs must not widen the page on small screens
-// Bulma columns have negative side margins; give this unsectioned block the gutter a .section would
-.social-links {
-    padding-left: .75rem;
-    padding-right: .75rem;
-}
 .contact-form, .landing-hero {
     overflow-x: clip;
 }
+// The waves sit behind the form in the same grid cell, so the section grows with the form
 .contact-form {
-    display: flex;
-    z-index: 0;
+    display: grid;
     position: relative;
-    justify-content: center;
-
-    background: rgba(27, 136, 120, 1);
+    z-index: 0;
     background: linear-gradient(0deg, rgba(27, 136, 120, 1) 0%, rgba(10,30,38,1) 100%);
 
-    .waves-layer{
-        z-index: 1;
-        flex: 1;
-        height: 100%;
+    > .waves-layer,
+    > .content-layer {
+        grid-area: 1 / 1;
+    }
+    .waves-layer {
+        z-index: 0;
+        align-self: start;
+        svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
     }
     .content-layer {
-        z-index: 10;
-        position: absolute;
-        top: 8em;
-        width: 50vw;
+        z-index: 1;
+        justify-self: center;
+        width: min(100% - 2rem, 56rem);
+        padding: 8em 0 5em;
     }
 }
 
@@ -98,14 +99,6 @@
     left: 40%;
     text-align: center;
     opacity: .9;
-}
-.social-links{
-    margin-bottom: -6em;
-    z-index: 10;
-    .box {
-        background-color: rgba(151, 227, 255, 0.9);
-        color: #0A1E26 !important;
-    }
 }
 
 // -------
@@ -244,7 +237,6 @@ main:focus {
             }
         }
         .content-layer {
-            padding: 0 !important;
             .column {
                 width: 100%;
                 margin: 0 !important;
@@ -252,14 +244,12 @@ main:focus {
         }
     }
     .contact-form {
-        display: block;
         .waves-layer {
-            visibility: hidden;
+            display: none;
         }
         .content-layer {
-            top: 2em;
             width: 100%;
-            padding-bottom: 4em;
+            padding: 2em .75rem 4em;
         }
     }
     .footer-logo{
@@ -312,22 +302,7 @@ $time-duration: (
         transform: translate(30px, 50px);
     }
 }
-.fadeInUp {
-    animation: fadeInUpAnimation .8s;
-    animation-timing-function: ease;
-    -webkit-animation: fadeInUpAnimation .8s;
-    -webkit-animation-timing-function: ease;
-}
-@keyframes fadeInUpAnimation {
-    0% {
-        opacity: 0;
-        transform: translate3d(0,100%,0);
-    }
-    100% {
-        opacity: 1;
-        transform: translateZ(0);
-    }
-}
+
 
 // Respect the OS "reduce motion" setting: stop the looping waves and entrance animations
 @media (prefers-reduced-motion: reduce) {

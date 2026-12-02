@@ -5,7 +5,7 @@
 | **Site** | https://ae-app-labs.github.io |
 | **Branch** | `design-2027` |
 | **Date** | December 2026 |
-| **Status** | Phases 1 and 2 done (commit `53a942c`); Phase 3 not started |
+| **Status** | Phases 1 and 2 done (commit `53a942c`); Phase 3 done on `design-2027`, a few items deferred |
 
 ## 1. Purpose
 
@@ -122,51 +122,53 @@ Done in `53a942c`; see section 3.2.
 ### Phase 2: Platform modernization ✅
 Done in `53a942c`; see sections 3.1 and 3.3.
 
-### Phase 3: UX and positioning (next)
+### Phase 3: UX and positioning ✅ (a few items deferred)
 
 **Goal:** a visitor understands within five seconds that they can either *learn* here or *hire* the studio, and
 each of those paths leads to a clear action.
 
 #### 3a. Messaging and information architecture
-- [ ] Rewrite the hero around two paths, **Learn** (Courses and Tutorials) and **Work with us** (Services and Contact), each with its own call-to-action button.
-- [ ] Align the meta descriptions, the About page intro and the Services copy with that pitch. Today the site says "design studio" in some places and "tutorials" in others.
-- [ ] Restructure the home page from nine equally weighted sections into a clear story:
-  1. Hero (Learn / Hire)
-  2. Courses and latest tutorials
-  3. Selected work: merge *Featured Projects*, *Recent UI/UX Work* and the *Case Studies* carousel into one section
-  4. Services and process, with design reviews as an entry-level offer
-  5. Proof: testimonials, client logos or stats, if available
-  6. Contact
-- [ ] Move the large social-links grid out of the home page; the footer and navbar already link to those profiles.
+- [x] Hero rewritten around two paths, **Learn** (Browse courses, Tutorials) and **Work with us** (Start a project, Our work).
+- [x] Home page restructured: Hero → Courses and tutorials (`LearnSection`) → Selected work (`WorkSection`: case studies, featured projects and design concepts in one carousel) → Services and process (with the free design review offer) → Contact.
+- [x] Social-links grid removed from the home page (the footer and navbar keep the links).
+- [ ] Proof section (testimonials, client logos, stats): deferred until there is real content.
+- [ ] Review the About page intro and the remaining meta descriptions against the new pitch.
 
 #### 3b. Visual system
-- [ ] Define design tokens (color, spacing, radius and type scale) as CSS custom properties.
-- [ ] Use a fluid type scale with `clamp()`. `$size-1` is currently 4.5rem, which overflows section titles on narrow screens.
-- [ ] Decide between upgrading to **Bulma 1.x** (CSS variables and built-in dark mode, but a migration) and moving to component-scoped styles on the tokens above. Recommendation: Bulma 1.x, because it keeps the markup and still gives us tokens.
-- [ ] Check color contrast, especially yellow links on teal and grey text on dark blue.
-- [ ] Use the same card style everywhere: projects, tutorials, courses and case studies currently use four different card treatments.
+- [x] Design tokens (color, spacing, radius, motion) as CSS custom properties in `src/styles/ui.scss`.
+- [x] Fluid type scale with `clamp()` on Bulma's `$size-1` to `$size-5`.
+- [x] One card component (`Card.svelte`) for courses, tutorials, case studies, projects and concepts on the Home, Courses, Case Studies and About pages. The Projects page keeps its Bulma card but shares the hover treatment.
+- [ ] Bulma 1.x upgrade: deferred; the tokens sit alongside Bulma 0.9 for now.
+- [ ] Formal contrast audit (yellow on teal, muted text on dark blue).
 
 #### 3c. Courses as a product
-- [ ] Course cards: replace the full long description with a short summary, plus duration, level, format and price or "enquire".
-- [ ] Course detail pages: add an outcomes summary, prerequisites and the instructor at the top, and a sticky **Enroll / Enquire** button that opens a pre-filled contact form.
-- [ ] Add structured data (`Course` schema in JSON-LD) for search engines.
-- [ ] Put a courses teaser on the home page.
+- [x] Course cards show a short summary plus duration, level and format, with an "Enquire" call to action (no prices).
+- [x] Course pages start with `CourseHeader`: facts, outcomes, prerequisites, and a sticky **Enquire** bar that jumps to a contact form pre-set to that course.
+- [x] `Course` JSON-LD structured data.
+- [x] Courses teaser on the home page.
 
 #### 3d. Freelance conversion
-- [ ] Services page or section: what's offered, the typical process, timelines, and "starting from" pricing if you're comfortable sharing it.
-- [ ] Contact form: add an optional "What do you need?" field (design / web / mobile / course / review) so enquiries arrive already sorted.
-- [ ] Case studies: add a short outcome line to each card (what changed for the client).
+- [x] Services section with a four-step process and the design review offer.
+- [x] Contact form has a "What do you need?" select (design / web / mobile / consulting / course / other), added to the subject and message.
+- [ ] Case studies: a short outcome line per card (needs copy from the owner).
 
 #### 3e. Content hygiene
-- [ ] Turn the case study and course pages into data plus templates (currently 120–450 lines of hand-written markup each), or move them to Markdown with mdsvex.
-- [ ] Give dates a consistent format and a machine-readable `<time datetime>`.
-- [ ] Decide whether `StyleGuide.svelte` belongs on a public page or should become an internal reference.
+- [x] Card dates use `<time datetime>`.
+- [ ] Data-driven templates or mdsvex for the case study and course pages: deferred.
+- [ ] Decide what to do with `StyleGuide.svelte`.
+
+#### 3f. Micro-animations
+- [x] Page transitions with the View Transitions API (`onNavigate` in `+layout.svelte`); case study and course titles morph from their card into the page heading.
+- [x] Scroll reveal (`src/lib/actions/reveal.js`): only content below the fold, children staggered, nothing hidden without JavaScript.
+- [x] Card hover lift and image zoom, arrow nudge on links, button press, navbar underline, accordion slide with a rotating arrow, and an animated check mark once a message is sent.
+- [x] Hero waves pause when the hero is off screen.
+- [x] Everything respects `prefers-reduced-motion`. The old `fadeInUp`/stagger classes and `transition:fade|global` were removed.
 
 **Acceptance criteria for Phase 3**
-- On a 375px-wide phone, the hero shows both paths and their buttons without scrolling.
-- Lighthouse on Home and one course page: Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO 100.
-- No horizontal scrolling from 320px to 1920px wide.
-- Every course page has a single primary call to action.
+- [x] On a 375px-wide phone, the hero shows both paths and their buttons without scrolling (the last button ends at about 580px of 812px).
+- [ ] Lighthouse on Home and one course page (Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO 100): not run yet.
+- [x] No horizontal scrolling at 375px or 1280px (checked in the preview; 320px and 1920px not checked).
+- [x] Every course page has a single primary call to action (Enquire).
 
 ### Phase 4: Operations (afterwards)
 - [ ] Complete O1–O7.

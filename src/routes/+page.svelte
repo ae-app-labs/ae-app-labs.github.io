@@ -1,15 +1,10 @@
 <script>
-	import ContactForm from '#lib/components/ContactForm.svelte';
-	import SocialLinks from '#lib/components/SocialLinks.svelte';
-	import TutorialsSection from '#lib/components/TutorialsSection.svelte';
-	import RecentWorkSection from '#lib/components/RecentWorkSection.svelte';
-	import CaseStudiesSection from '#lib/components/CaseStudiesSection.svelte';
-	import FeaturedProjects from '#lib/components/FeaturedProjects.svelte';
-	import Services from '#lib/components/Services.svelte';
 	import LandingHero from '#lib/components/LandingHero.svelte';
-	import DesignReviewSection from '#lib/components/DesignReviewSection.svelte';
+	import LearnSection from '#lib/components/LearnSection.svelte';
+	import WorkSection from '#lib/components/WorkSection.svelte';
+	import Services from '#lib/components/Services.svelte';
+	import ContactForm from '#lib/components/ContactForm.svelte';
 	import SeoMetaTags from '#lib/components/SEOMetaTags.svelte';
-	import { fade } from 'svelte/transition';
 </script>
 
 <SeoMetaTags
@@ -19,22 +14,12 @@
 	imageAlt="ae app labs banner"
 />
 
-<div transition:fade|global>
-	<LandingHero />
+<LandingHero />
 
-	<Services />
+<LearnSection />
 
-	<FeaturedProjects />
+<WorkSection />
 
-	<RecentWorkSection />
+<Services />
 
-	<DesignReviewSection />
-
-	<CaseStudiesSection />
-
-	<TutorialsSection />
-
-	<SocialLinks />
-
-	<ContactForm />
-</div>
+<ContactForm />

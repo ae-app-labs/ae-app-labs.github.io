@@ -3,7 +3,7 @@
 	import SeoMetaTags from '#lib/components/SEOMetaTags.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import { tutorials } from '#lib/data/index.js';
-	import { fade } from 'svelte/transition';
+	import { reveal } from '#lib/actions/reveal.js';
 </script>
 
 <SeoMetaTags
@@ -11,10 +11,10 @@
 	description="Free video tutorials on UI design and front-end development, from wireframes to complete landing pages."
 />
 
-<section class="section" transition:fade|global>
+<section class="section">
 	<div class="container content">
 		<div class="columns">
-			<div class="column is-5 fadeInUp">
+			<div class="column is-5">
 				<h1 class="is-size-3 is-family-secondary">Design and Development Tutorials</h1>
 				<p class="subtitle">
 					See a list of curated video tutorials hosted on YouTube. These range from tutorials on UI design to complete landing page development.
@@ -25,7 +25,7 @@
 					</a>
 				</p>
 			</div>
-			<div class="column is-7">
+			<div class="column is-7" use:reveal={{ children: true }}>
 				<!-- Newest first -->
 				{#each tutorials as tutorial, index (tutorial.id)}
 					<EmbedVideoCard {tutorial} highlighted={index === 0} />

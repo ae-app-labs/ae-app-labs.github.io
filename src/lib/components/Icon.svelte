@@ -24,7 +24,7 @@
 </script>
 
 <svg
-	class="icon-svg {className}"
+	class="icon-svg icon-{name} {className}"
 	width={size}
 	height={size}
 	viewBox="0 0 24 24"

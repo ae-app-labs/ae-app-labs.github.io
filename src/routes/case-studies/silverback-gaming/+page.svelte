@@ -1,6 +1,5 @@
 <script>
 	import Icon from '#lib/components/Icon.svelte';
-	import { fade } from 'svelte/transition'
     import SeoMetaTags from '#lib/components/SEOMetaTags.svelte'
 </script>
 
@@ -12,13 +11,13 @@
 	imageAlt="A banner image which is dark and having the words 'Silverback Gaming' on it"
 />
 
-<section class="section section-header banner-bg my-0 py-0 " transition:fade|global>
-	<div class="container py-4 fadeInUp">
-		<h1 class="is-size-1 is-family-secondary">Silverback Gaming</h1>
-        <p class="is-size-4 stagger1">Branding &amp; Web Development</p>
+<section class="section section-header banner-bg my-0 py-0">
+	<div class="container py-4">
+		<h1 class="is-size-1 is-family-secondary" style="view-transition-name: case-title-silverback-gaming">Silverback Gaming</h1>
+        <p class="is-size-4">Branding &amp; Web Development</p>
 
 		<div class="columns mt-4">
-			<div class="column is-8 stagger1 pr-4">
+			<div class="column is-8 pr-4">
 				<p class="is-size-5 my-2">
 					Silverback Gaming is a youtube channel that posts gameplay videos.
 				</p>
@@ -29,7 +28,7 @@
 			</div>
 		</div>
 
-		<div class="columns stagger2 mt-4">
+		<div class="columns mt-4">
 			<div class="column is-2">
 				<h3 class="is-size-4 has-text-weight-bold">Client</h3>
 				<p class="is-size-6 pt-2">Silverback Gaming</p>
@@ -107,7 +106,7 @@
 					But this being a Youtube Channel, we went all in and used AI Image generation to create "A silverback gorilla wearing a space suit, holding a game controller with a concentrated expression". Included the main colors from the earlier step to add a touch of accent.
 				</p>
             </div>
-			<div class="column is-5 is-offset-1 stagger2">
+			<div class="column is-5 is-offset-1">
 				<img loading="lazy" decoding="async" src="/img/case-studies/silverback-gaming/channel-logo.webp" alt="assets"/>
 			</div>
 		</div>
@@ -124,7 +123,7 @@
 			<div class="column is-5">
                 <img loading="lazy" decoding="async" src="/img/case-studies/silverback-gaming/typography.webp" alt="assets"/>
             </div>
-			<div class="column is-5 is-offset-1 stagger2">
+			<div class="column is-5 is-offset-1">
 				<p class="is-size-4 mb-4 has-text-weight-bold">Typography</p>
 				<p>A bold and sleek font was discovered to be used as the main font as per suggestion from AI.</p>
 				<article class="message is-dark has-background-black my-4">
@@ -145,7 +144,7 @@
 <section class="section anim-section">
 	<div class="container">
 		<div class="columns is-vcentered">
-			<div class="column is-5 is-offset-1 stagger2">
+			<div class="column is-5 is-offset-1">
 				<p class="is-size-4 mb-4 has-text-weight-bold">Up Next</p>
 				<p>The branding assets have been rolled out to the Youtube Channel. Up Next is design and development of a webpage for Silverback Gaming.</p>
 			</div>
