@@ -1,29 +1,29 @@
 <script>
 	import Icon from '#lib/components/Icon.svelte';
 	import ContactForm from '#lib/components/ContactForm.svelte';
-	import RecentWork from '#lib/components/RecentWork.svelte';
+	import Card from '#lib/components/Card.svelte';
+	import { designConcepts } from '#lib/data/index.js';
     import ReviewSubmitForm from '#lib/components/ReviewSubmitForm.svelte';
 	import SeoMetaTags from '#lib/components/SEOMetaTags.svelte';
-	import { fade } from 'svelte/transition';
 </script>
 
 <SeoMetaTags title="About" description="ae app labs is an independent design studio focused on UI/UX research, web and app development, tutorials and courses." image="/img/site/banner_ae.webp" imageAlt="ae app labs banner" />
 
-<div transition:fade|global>
+<div>
 	<img src="/img/site/banner_ae.webp" alt="ae app labs banner" />
 </div>
 
 <section class="section section-about" id="section-about" >
 	<div class="container">
 		
-		<div class="columns fadeInUp" transition:fade|global>
+		<div class="columns">
 			<div class="column is-12">
 				<h1 class="is-size-2 is-family-secondary mb-4">Formed in 2005 as a personal project and now an independent design studio, ae app labs focuses on UI/UX research, web and app development.</h1><br />
 			</div>
 		</div>
 
 		<div class="has-background-grey-darker p-4">
-			<div class="is-size-2  is-family-secondary mt-4 mb-2">
+			<div class="is-size-2 is-family-secondary mt-4 mb-2">
 				What we can do for you
 			</div>
 			<div class="columns about-services mb-4">
@@ -48,12 +48,16 @@
 			Some of our work
 		</div>
 		
-		<RecentWork/>
+		<div class="ae-grid mb-6">
+			{#each designConcepts as concept (concept.href)}
+				<Card {...concept} tags={['UI concept']} external action="View concept" />
+			{/each}
+		</div>
 
 		<div class="columns">
 			<div class="column is-6">
 				<h4 class="is-size-3">Explore more of our design work</h4>
-				<ul class="mt-2 mb-4 ">
+				<ul class="mt-2 mb-4">
 					<li>
 						<a href="https://www.uplabs.com/aeapplabs" class="is-link has-text-white" target="_blank" rel="noreferrer">
 							<span><Icon name="external-link" class="has-text-white pr-2" /></span>

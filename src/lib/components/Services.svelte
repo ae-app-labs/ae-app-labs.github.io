@@ -1,11 +1,24 @@
-<section class="section has-background-info py-6">
+<script>
+    import Icon from './Icon.svelte';
+    import { reveal } from '#lib/actions/reveal.js';
+
+    const steps = [
+        { title: 'Discover', text: 'We learn about your goals, users and constraints, and agree on scope.' },
+        { title: 'Design', text: 'Wireframes, then visual design and an interactive prototype to review.' },
+        { title: 'Build', text: 'Development for web or mobile, shared early and often.' },
+        { title: 'Launch & support', text: 'Release, hand-over and help with what comes next.' }
+    ];
+</script>
+
+<section id="services" class="section py-6" aria-labelledby="services-title">
     <div class="container">
-        <div class="columns is-vcentered py-6">
+        <div class="columns is-vcentered pt-2 pb-6">
             <div class="column is-half-desktop is-12-tablet service-content">
-                <div class="is-size-1 is-family-secondary">Our <br/>Services</div>
-                <p class="is-size-5">We are an indie design studio that creates unique UI UX designs, technical tutorials, design reviews and software development for Web and Mobile.</p>
-                <br/>
-                <p class="is-size-5">In addition, talk to us for technical consultation for any web or mobile projects.</p>
+                <div class="section-intro" use:reveal>
+                    <p class="eyebrow">Work with us</p>
+                    <h2 id="services-title" class="is-size-2 is-family-secondary">Services</h2>
+                    <p class="is-size-5 mt-3">We are an indie design studio. We design and build websites and apps, review existing designs, and consult on web and mobile projects of any size.</p>
+                </div>
             </div>
             <div class="column is-half-desktop is-12-mobile">
                 <div class="columns">
@@ -112,5 +125,87 @@
 
             </div>
         </div>
+
+        <h3 class="process-title">How a project works</h3>
+        <ol class="process" use:reveal={{ children: true }}>
+            {#each steps as step, index (step.title)}
+                <li class="process-step">
+                    <span class="process-number" aria-hidden="true">{index + 1}</span>
+                    <h4 class="process-step-title">{step.title}</h4>
+                    <p>{step.text}</p>
+                </li>
+            {/each}
+        </ol>
+
+        <div class="review-offer" use:reveal>
+            <div>
+                <h3 class="review-offer-title">Not sure where to start?</h3>
+                <p>Send us a design or a live page for a free UI/UX review. We'll point out what works and what we'd improve.</p>
+            </div>
+            <a class="button is-link is-medium" href="/about#review-form">Get a free design review <Icon name="arrow-right" class="ml-2" /></a>
+        </div>
     </div>
 </section>
+
+<style>
+    .process-title {
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--c-text-muted);
+        margin: var(--space-4) 0;
+    }
+    .process {
+        display: grid;
+        gap: var(--space-4);
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    .process-step {
+        padding: var(--space-6);
+        border-radius: var(--radius);
+        background: var(--c-surface);
+    }
+    .process-step p {
+        color: var(--c-text-muted);
+    }
+    .process-number {
+        display: inline-grid;
+        place-items: center;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        background: var(--c-mint);
+        color: var(--c-bg);
+        font-weight: 700;
+        margin-bottom: var(--space-3);
+    }
+    .process-step-title {
+        font-weight: 700;
+        font-size: 1.125rem;
+        margin-bottom: var(--space-1);
+    }
+    .review-offer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-4) var(--space-8);
+        margin-top: var(--space-8);
+        padding: var(--space-6) var(--space-8);
+        border-radius: var(--radius-l);
+        border: 1px solid rgb(45 226 199 / 0.4);
+        background: linear-gradient(120deg, rgb(21 111 98 / 0.55), rgb(27 67 83 / 0.55));
+    }
+    .review-offer p {
+        color: var(--c-text-muted);
+        max-width: 38rem;
+    }
+    .review-offer-title {
+        font-size: 1.375rem;
+        font-weight: 700;
+    }
+</style>

@@ -2,7 +2,7 @@
 	let { projectData } = $props();
 </script>
 
-<div class="card box has-background-info">
+<div class="card box has-background-info ae-card">
 	<div class="content">
 		<div class="media mb-0">
 			<div class="media-left">

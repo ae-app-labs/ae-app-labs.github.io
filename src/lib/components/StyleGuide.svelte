@@ -2,7 +2,7 @@
 	import Icon from './Icon.svelte';
 </script>
 
-<div class="py-2  has-background-grey-darker">
+<div class="py-2 has-background-grey-darker">
     <div class="section">
         <div class="is-size-2 is-family-secondary mb-6">Style Guide</div>
         <div class="subtitle is-uppercase">Colors</div>
@@ -48,7 +48,7 @@
         <div class="subtitle is-uppercase">Buttons, Links & Tags</div>
         <div class="columns">
             <div class="column is-4">
-                <button class="button is-link is-medium btn btn-hover-effect p-2 m-2 stagger1" style="transform: translate(0px, 0px); opacity: 1;">Primary Button</button>
+                <button class="button is-link is-medium btn btn-hover-effect p-2 m-2" style="transform: translate(0px, 0px); opacity: 1;">Primary Button</button>
 
                 <button class="button is-link is-medium btn btn-hover-effect p-2 m-2 is-outlined" style="transform: translate(0px, 0px); opacity: 1;">Outlined</button>
                 <br/>
@@ -82,7 +82,7 @@
                 </p>
             </div>
             <div class="column is-4">
-                <p class="is-size-4 stagger2 mt-4 tag is-link is-rounded">Large Tag</p>
+                <p class="is-size-4 mt-4 tag is-link is-rounded">Large Tag</p>
                 <br/>
                 <p class="is-medium mt-4 tag is-link is-rounded">Medium Tag</p>
                 <p class="subtitle is-6 mt-2">

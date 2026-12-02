@@ -1,19 +1,15 @@
 <script>
-    import { fade } from 'svelte/transition'
 	import Accordion from '#lib/components/Accordion.svelte';
-	import SeoMetaTags from '#lib/components/SEOMetaTags.svelte';
+	import CourseHeader from '#lib/components/CourseHeader.svelte';
+	import ContactForm from '#lib/components/ContactForm.svelte';
+	import { findCourse } from '#lib/data/index.js';
+
+	const course = findCourse('java-spring-microservices');
 </script>
 
-<SeoMetaTags sectionName="Courses" title="Java Spring Microservices Course" description="A 3-month hands-on course from core Java to Spring Boot REST APIs, JPA, security and microservices with Spring Cloud and Docker." />
+<CourseHeader {course} />
 
-<section class="section-header banner-bg" transition:fade|global>
-	<div class="container py-6 fadeInUp">
-        <h1 class="is-size-2 is-family-secondary">Java Spring Microservices Course</h1>
-        <p class="is-size-4 stagger2 mt-4"><span class="tag is-primary">Development</span></p>
-	</div>
-</section>
-
-<section class="section fadeInUp">
+<section class="section">
 	<div class="container">
 		<div class="columns">
 			<div class="column is-4">
@@ -442,4 +438,6 @@
 	</div>
 </section>
 
-
+<div id="enquire">
+	<ContactForm topic="course" subjectDetail={course.title} heading="Enquire about {course.title}" />
+</div>

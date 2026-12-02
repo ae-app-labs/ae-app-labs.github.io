@@ -1,7 +1,12 @@
 <script>
+    import { slide } from 'svelte/transition';
+    import { cubicOut } from 'svelte/easing';
+
     let { title = '', id = '', children } = $props();
     let open = $state(false);
-    const contentId = $derived((id || title.replace(/W+/g, '-').toLowerCase()) + '-content');
+    const contentId = $derived((id || title.replace(/\W+/g, '-').toLowerCase()) + '-content');
+    const reduceMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     function toggle() {
         open = !open;
     }
@@ -11,23 +16,15 @@
     <button class="accordion-title button is-primary is-dark is-large" onclick={toggle} aria-expanded={open} aria-controls={contentId}>
         <span class="is-size-4">{title}</span>
         <span class="accordion-arrow" aria-hidden="true">
-            <span class="arrow-circle">
-                {#if open}
-                    <!-- Up Arrow SVG -->
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                        <path d="M6 12L10 8L14 12" stroke="#eee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                {:else}
-                    <!-- Down Arrow SVG -->
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                        <path d="M6 8L10 12L14 8" stroke="#eee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                {/if}
+            <span class="arrow-circle" class:is-open={open}>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M6 8L10 12L14 8" stroke="#eee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
             </span>
         </span>
     </button>
     {#if open}
-        <div class="accordion-content" id={contentId}>
+        <div class="accordion-content" id={contentId} transition:slide={{ duration: reduceMotion ? 0 : 280, easing: cubicOut }}>
             {@render children?.()}
         </div>
     {/if}
@@ -50,6 +47,7 @@
     align-items: center;
 }
 .arrow-circle {
+    transition: transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -65,5 +63,13 @@
     margin-bottom: 1em;
     border-radius: 4px;
     overflow: hidden;
+}
+.arrow-circle.is-open {
+    transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+    .arrow-circle {
+        transition: none;
+    }
 }
 </style>

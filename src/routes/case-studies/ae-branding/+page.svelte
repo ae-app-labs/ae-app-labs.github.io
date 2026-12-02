@@ -1,5 +1,4 @@
 <script>
-	import { fade } from 'svelte/transition'
 	import StyleGuide from '#lib/components/StyleGuide.svelte'
     import SeoMetaTags from '#lib/components/SEOMetaTags.svelte';
 </script>
@@ -12,14 +11,14 @@
 	imageAlt="An image of website redesign screenshots"
 />
 
-<section class="section-header mb-4" transition:fade|global>
-	<div class="container py-4 fadeInUp">
-        <h1 class="is-size-1 is-family-secondary">The Brand of AE</h1>
-        <p class="is-size-4 stagger2 mt-4 tag is-link is-rounded">Branding</p>
+<section class="section-header mb-4">
+	<div class="container py-4">
+        <h1 class="is-size-1 is-family-secondary" style="view-transition-name: case-title-ae-branding">The Brand of AE</h1>
+        <p class="is-size-4 mt-4 tag is-link is-rounded">Branding</p>
 
 		<div class="mt-4">
-			<p class="is-size-4 stagger2">The history of creating a unique brand identity for ae.</p>
-			<p class="is-size-5 mt-2 stagger2">AE (Artistik Expressionz) specializes in creating exceptional user experiences and interfaces.</p>
+			<p class="is-size-4">The history of creating a unique brand identity for ae.</p>
+			<p class="is-size-5 mt-2">AE (Artistik Expressionz) specializes in creating exceptional user experiences and interfaces.</p>
 		</div>
 	</div>
 </section>
@@ -38,9 +37,9 @@
 		<p class="is-size-2 is-family-secondary mb-2">Evolution of the logo</p>
 		<div class="columns is-vcentered mt-4">
 			<div class="column is-4 has-text-centered">
-				<img loading="lazy" decoding="async" src="/img/case-studies/ae-branding/ae_logo_v0.png" alt="first logo" class="fadeIn">
+				<img loading="lazy" decoding="async" src="/img/case-studies/ae-branding/ae_logo_v0.png" alt="first logo" >
 			</div>
-			<div class="column is-4 is-centered-content is-offset-2 stagger2">
+			<div class="column is-4 is-centered-content is-offset-2">
 				<p class="is-size-4 mb-4 has-text-weight-bold">The very First</p>
 				<p class="is-size-5">The initial and short lived logo for AE was very simple, but blocky.</p>
 				<br/>
@@ -57,11 +56,11 @@
 		<div class="columns pt-6 pb-6 is-vcentered">
 			<div class="column is-3 is-offset-5">
 				<figure class="is-centered-content">
-					<img loading="lazy" decoding="async" src="/img/case-studies/ae-branding/ae_logo_v1.jpg" alt="official version 1" class="fadeIn">
+					<img loading="lazy" decoding="async" src="/img/case-studies/ae-branding/ae_logo_v1.jpg" alt="official version 1" >
 				</figure>
 			</div>
 			
-			<div class="column is-3 is-centered-content pr-4 stagger2">
+			<div class="column is-3 is-centered-content pr-4">
 				<p class="is-size-4 mb-4 has-text-weight-bold">The Retired</p>
 				<p class="is-size-5">
 					The most widely used logo was a little bit more creative and designed to emphasize symmetry.
@@ -78,7 +77,7 @@
 <section class="section">
 	<div class="container">
 		<div class="columns pt-3">
-			<div class="column is-4 stagger2">
+			<div class="column is-4">
 				<p class="is-size-4 mb-4 has-text-weight-bold has-text-left">A Modern Approach</p>
 				<p class="is-size-5">
 					The logo was simplified while retaining the idea of symmetry.
@@ -92,14 +91,14 @@
 		</div>
 
 		<div>
-			<img loading="lazy" decoding="async" src="/img/case-studies/ae-branding/billboard_roadside.webp" alt="billboard" class="fadeIn">
+			<img loading="lazy" decoding="async" src="/img/case-studies/ae-branding/billboard_roadside.webp" alt="billboard" >
 		</div>
 		<div class="columns pt-3">
 			<div class="column is-two-thirds is-hidden-mobile">
 				&nbsp;
 			</div>
 			<div class="column">
-				<img loading="lazy" decoding="async" src="/img/case-studies/ae-branding/ae_logo_v2_bw.jpg" alt="redesign monochrome versions" class="fadeIn">
+				<img loading="lazy" decoding="async" src="/img/case-studies/ae-branding/ae_logo_v2_bw.jpg" alt="redesign monochrome versions" >
 			</div>
 		</div>
 	</div>

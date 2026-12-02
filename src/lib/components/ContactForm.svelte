@@ -2,22 +2,42 @@
     import Icon from './Icon.svelte';
     import { sendMessage } from '#lib/contact.js';
 
+    /**
+     * @type {{ topic?: string, subjectDetail?: string, heading?: string }}
+     * topic: preselected "What do you need?" value; subjectDetail: added to the email subject (e.g. a course title).
+     */
+    let { topic: initialTopic = '', subjectDetail = '', heading = 'Contact us by sending a message' } = $props();
+
+    const topics = [
+        { value: 'design', label: 'UI/UX design' },
+        { value: 'web', label: 'A website or web app' },
+        { value: 'mobile', label: 'A mobile app' },
+        { value: 'consulting', label: 'Technical consulting' },
+        { value: 'course', label: 'A course' },
+        { value: 'other', label: 'Something else' }
+    ];
+
     let name = $state('');
     let email = $state('');
     let message = $state('');
+    // svelte-ignore state_referenced_locally
+    let topic = $state(initialTopic);
     /** @type {'idle' | 'sending' | 'sent' | 'error'} */
     let status = $state('idle');
+
+    const topicLabel = $derived(topics.find((t) => t.value === topic)?.label ?? 'Not specified');
 
     // The submit event only fires once the browser's built-in validation (required, type=email) passes.
     async function handleSubmit(event) {
         event.preventDefault();
         status = 'sending';
         try {
+            const about = [topicLabel, subjectDetail].filter(Boolean).join(': ');
             await sendMessage({
                 name,
                 email,
-                subject: `aeapplabs contact form ${email || name || "(anonymous)"}`,
-                message
+                subject: `aeapplabs contact form [${about}] ${email || name || '(anonymous)'}`,
+                message: `What do you need: ${about}\n\n${message}`
             });
             name = '';
             email = '';
@@ -48,15 +68,32 @@
                         <div class="content">
                             {#if status === 'sent'}
                                 <div class="has-text-centered my-2" role="status">
+                                    <svg class="sent-check" width="72" height="72" viewBox="0 0 52 52" aria-hidden="true">
+                                        <circle cx="26" cy="26" r="24" />
+                                        <path d="M15 27l7 7 15-15" />
+                                    </svg>
                                     <p class="is-size-4">Message sent, thank you for your time!</p>
                                     <button type="button" class="button is-link is-outlined" onclick={() => (status = 'idle')}>Send another message</button>
                                 </div>
                             {:else}
                                 <form class="form" onsubmit={handleSubmit}>
-                                    <h2 class="is-family-secondary is-size-3 has-text-centered">Contact us by sending a message</h2>
-                                    <p class="is-size-5">Have feedback about our website or services, need technology consulting for a web or mobile project, or anything else? Send us a message.</p>
+                                    <h2 class="is-family-secondary is-size-3 has-text-centered">{heading}</h2>
+                                    <p class="is-size-5">Tell us about a project, ask about a course, or send feedback. We usually reply within a few days.</p>
                                     <div class="columns">
                                         <div class="column is-half">
+                                            <div class="field">
+                                                <label class="label has-text-white-ter is-size-5" for="contact-topic">What do you need?</label>
+                                                <div class="control">
+                                                    <div class="select is-medium is-fullwidth">
+                                                        <select id="contact-topic" name="topic" bind:value={topic}>
+                                                            <option value="">Choose one (optional)</option>
+                                                            {#each topics as option (option.value)}
+                                                                <option value={option.value}>{option.label}</option>
+                                                            {/each}
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
                                             <div class="field">
                                                 <label class="label has-text-white-ter is-size-5" for="contact-name">Your Name</label>
                                                 <div class="control has-icons-left">
@@ -101,3 +138,38 @@
         </div>
     </div>
 </div>
+
+<style>
+    .sent-check {
+        display: block;
+        margin: 0 auto var(--space-4);
+        fill: none;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+    .sent-check circle {
+        stroke: var(--c-mint);
+        stroke-dasharray: 151;
+        stroke-dashoffset: 151;
+        animation: draw 600ms var(--ease-out) forwards;
+    }
+    .sent-check path {
+        stroke: var(--c-accent);
+        stroke-dasharray: 36;
+        stroke-dashoffset: 36;
+        animation: draw 350ms var(--ease-out) 450ms forwards;
+    }
+    @keyframes draw {
+        to {
+            stroke-dashoffset: 0;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .sent-check circle,
+        .sent-check path {
+            stroke-dashoffset: 0;
+            animation: none;
+        }
+    }
+</style>

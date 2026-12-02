@@ -1,6 +1,5 @@
 <script>
 	import Icon from '#lib/components/Icon.svelte';
-    import { fade } from 'svelte/transition'
     import SeoMetaTags from '#lib/components/SEOMetaTags.svelte';
 </script>
 <SeoMetaTags
@@ -37,10 +36,10 @@
     }
 </style>
 
-<section class="section-header banner-bg" transition:fade|global>
-	<div class="container py-6 fadeInUp">
-        <p class="is-size-1 is-family-secondary">A Mobile app <br/> Redesign Project</p>
-        <p class="is-size-4 stagger2 mt-4">UI/UX App Design</p>
+<section class="section-header banner-bg">
+	<div class="container py-6">
+        <h1 class="is-size-1 is-family-secondary" style="view-transition-name: case-title-random-contact">A Mobile app <br/> Redesign Project</h1>
+        <p class="is-size-4 mt-4">UI/UX App Design</p>
 	</div>
 </section>
 
@@ -68,7 +67,7 @@
 <section class="section mt-4">
 	<div class="container">
 		<div class="columns is-vcentered">
-            <div class="column is-4 stagger2">
+            <div class="column is-4">
                 <p class="is-size-4 mb-4 has-text-weight-bold">A fresh coat of paint</p>
 				<p class="is-size-5 is-size-4-mobile">The previous version, "Random Contact 3" was designed based on the Google Material Design guidelines from 2017.</p> <br/>
                 <p class="is-size-6 is-size-5-mobile">Since then the design guidelines have evolved along with better theming support, as well as dark mode became easier to implement.</p>
@@ -88,7 +87,7 @@
             <div class="column is-4 is-hidden-mobile">
                 &nbsp;
             </div>
-            <div class="column is-4 stagger2">
+            <div class="column is-4">
                 <p class="is-size-4 mb-4 has-text-weight-bold">Design Approach</p>
                 <p class="is-size-5 is-size-4-mobile">Armed with the powerful Adobe XD to design and wireframe, we started out with a basic wireframe of all the flows required for the app.</p> <br/>
                 <p class="is-size-6 is-size-5-mobile">As always starting with the wireframe is the best approach to capture all the essentials for the UX.</p> <br/>
@@ -109,7 +108,7 @@
 			<div class="column is-8 is-hidden-mobile">
                 &nbsp;
             </div>
-			<div class="column is-4 stagger2">
+			<div class="column is-4">
                 <p class="is-size-4 mb-4 has-text-weight-bold">Mocking Up</p>
 				<p class="is-size-5 is-size-4-mobile">Moving away from the colorful and Card style design to a more modern and streamlined design had been the plan.</p> <br/>
                 <p class="is-size-6 is-size-5-mobile">The colors of the icon are used carefully as accents in the interface.</p><br/>
@@ -130,7 +129,7 @@
             <div class="column is-4 is-hidden-mobile">
                 &nbsp;
             </div>
-            <div class="column is-4 stagger2">
+            <div class="column is-4">
                 <p class="is-size-4 mb-4 has-text-weight-bold">Dark Mode</p>
                 <p class="is-size-5 is-size-4-mobile">The latest Android design guidelines and resources make it quite easy to provide users with light and dark themes. The light theme mockup was used as a basis to design a dark variant theme.</p> 
             </div>

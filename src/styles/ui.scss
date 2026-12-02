@@ -1,0 +1,281 @@
+// Design tokens and the shared UI layer (cards, motion, hover states).
+// Loaded after Bulma and custom.scss.
+
+:root {
+	// Colour
+	--c-bg: #0a1e26;
+	--c-surface: #1b4353;
+	--c-surface-raised: #24576b;
+	--c-surface-accent: #31718b;
+	--c-primary: #156f62;
+	--c-mint: #2de2c7;
+	--c-accent: #e2e41d;
+	--c-accent-soft: #f3d55f;
+	--c-text: #f5f5f5;
+	--c-text-muted: #c4d3d9;
+	--c-focus: #f3d55f;
+
+	// Shape and depth
+	--radius-s: 6px;
+	--radius: 12px;
+	--radius-l: 20px;
+	--shadow-lift: 0 12px 28px -12px rgb(0 0 0 / 0.55);
+
+	// Spacing
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 0.75rem;
+	--space-4: 1rem;
+	--space-6: 1.5rem;
+	--space-8: 2rem;
+	--space-12: 3rem;
+
+	// Motion
+	--ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+	--dur-fast: 150ms;
+	--dur: 250ms;
+	--dur-slow: 450ms;
+}
+
+body {
+	color: var(--c-text);
+}
+
+// Section headings shared by the home page blocks
+.section-intro {
+	max-width: 44rem;
+	margin-bottom: var(--space-8);
+
+	.eyebrow {
+		color: var(--c-mint);
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		font-size: 0.85rem;
+		margin-bottom: var(--space-2);
+	}
+	p {
+		color: var(--c-text-muted);
+	}
+}
+
+.section-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-4) var(--space-8);
+	margin-top: var(--space-8);
+}
+
+// ------------
+// Shared card
+// ------------
+.ae-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	background: var(--c-surface);
+	border-radius: var(--radius);
+	overflow: hidden;
+	color: var(--c-text);
+	transition:
+		transform var(--dur) var(--ease-out),
+		box-shadow var(--dur) var(--ease-out),
+		background-color var(--dur) var(--ease-out);
+
+	&:hover,
+	&:focus-within {
+		transform: translateY(-4px);
+		box-shadow: var(--shadow-lift);
+		background: var(--c-surface-raised);
+	}
+
+	.ae-card-media {
+		aspect-ratio: 16 / 10;
+		overflow: hidden;
+		background: var(--c-surface-accent);
+
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			display: block;
+			transition: transform var(--dur-slow) var(--ease-out);
+		}
+	}
+	&:hover .ae-card-media img {
+		transform: scale(1.05);
+	}
+
+	.ae-card-body {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+		flex: 1;
+		padding: var(--space-6);
+	}
+	.ae-card-meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2);
+		font-size: 0.875rem;
+		color: var(--c-text-muted);
+	}
+	.ae-card-title {
+		font-size: 1.375rem;
+		font-weight: 700;
+		line-height: 1.25;
+		color: var(--c-text);
+	}
+	.ae-card-text {
+		color: var(--c-text-muted);
+	}
+	.ae-card-facts {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2) var(--space-4);
+		font-size: 0.9rem;
+		color: var(--c-text);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.ae-card-action {
+		margin-top: auto;
+		padding-top: var(--space-2);
+		font-weight: 700;
+		color: var(--c-accent);
+	}
+	// The whole card is clickable through its main link
+	.ae-card-link::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+	.ae-card-link {
+		color: inherit;
+	}
+	.ae-card-link:focus-visible {
+		outline: none;
+	}
+	&:has(.ae-card-link:focus-visible) {
+		outline: 3px solid var(--c-focus);
+		outline-offset: 3px;
+	}
+}
+
+.ae-grid {
+	display: grid;
+	gap: var(--space-6);
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+}
+
+// ------------------
+// Micro-interactions
+// ------------------
+
+// Trailing arrows nudge forward when their link is hovered
+a .icon-arrow-right,
+button .icon-arrow-right {
+	transition: transform var(--dur) var(--ease-out);
+}
+a:hover .icon-arrow-right,
+a:focus-visible .icon-arrow-right,
+.ae-card:hover .icon-arrow-right {
+	transform: translateX(4px);
+}
+
+// Buttons give a little when pressed
+.button {
+	transition:
+		transform var(--dur-fast) var(--ease-out),
+		background-color var(--dur) var(--ease-out),
+		border-color var(--dur) var(--ease-out),
+		color var(--dur) var(--ease-out);
+	&:active:not(:disabled) {
+		transform: scale(0.97);
+	}
+}
+
+// Navbar: an underline slides in under hovered and active links
+.navbar-start .navbar-item {
+	position: relative;
+	&::after {
+		content: '';
+		position: absolute;
+		left: 0.75rem;
+		right: 0.75rem;
+		bottom: 0.35rem;
+		height: 2px;
+		background: var(--c-accent);
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform var(--dur) var(--ease-out);
+	}
+	&:hover::after,
+	&.is-active::after {
+		transform: scaleX(1);
+	}
+}
+
+// Scroll reveal (see #lib/actions/reveal.js). Only applied by JavaScript,
+// so content is always visible without it.
+.reveal-pending {
+	opacity: 0;
+	transform: translateY(16px);
+}
+.reveal-in {
+	opacity: 1;
+	transform: none;
+	transition:
+		opacity var(--dur-slow) var(--ease-out),
+		transform var(--dur-slow) var(--ease-out);
+	transition-delay: var(--reveal-delay, 0ms);
+}
+
+// Hero waves pause while the hero is off-screen
+.landing-hero.is-offscreen .wave,
+.landing-hero.is-offscreen .ellipse {
+	animation-play-state: paused;
+}
+
+// Page transitions (View Transitions API, started in +layout.svelte)
+@keyframes vt-fade-out {
+	to {
+		opacity: 0;
+	}
+}
+@keyframes vt-fade-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+}
+::view-transition-old(root) {
+	animation: vt-fade-out 160ms var(--ease-out) both;
+}
+::view-transition-new(root) {
+	animation: vt-fade-in 260ms var(--ease-out) both;
+}
+::view-transition-group(*) {
+	animation-duration: 320ms;
+	animation-timing-function: var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
+	}
+	.reveal-pending {
+		opacity: 1;
+		transform: none;
+	}
+	.ae-card:hover,
+	.ae-card:focus-within {
+		transform: none;
+	}
+}

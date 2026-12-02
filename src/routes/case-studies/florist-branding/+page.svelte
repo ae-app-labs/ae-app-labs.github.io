@@ -1,6 +1,5 @@
 <script>
 	import Icon from '#lib/components/Icon.svelte';
-	import { fade } from 'svelte/transition'
     import SeoMetaTags from '#lib/components/SEOMetaTags.svelte'
 </script>
 
@@ -12,13 +11,13 @@
 	imageAlt="A banner image with a stylyzed screenshot of a web page and tools used"
 />
 
-<section class="section section-header banner-bg my-0 py-0 " transition:fade|global>
-	<div class="container py-4 fadeInUp">
-        <h1 class="is-size-1 is-family-secondary">Van Belle Florals</h1>
-        <p class="is-size-4 stagger1">Re-Branding Concept</p>
+<section class="section section-header banner-bg my-0 py-0">
+	<div class="container py-4">
+        <h1 class="is-size-1 is-family-secondary" style="view-transition-name: case-title-florist-branding">Van Belle Florals</h1>
+        <p class="is-size-4">Re-Branding Concept</p>
 
 		<div class="columns mt-4">
-			<div class="column is-8 stagger1 pr-4">
+			<div class="column is-8 pr-4">
 				<p class="is-size-5 my-2">
 					Van Belle Florals is a family owned and operated flower shop in Durham Region operating since the 1960s.
 					It is a well known florist and garden supplies store that is historic and has a lot of unique features.
@@ -26,7 +25,7 @@
 			</div>
 		</div>
 
-		<div class="columns stagger2 mt-4">
+		<div class="columns mt-4">
 			<div class="column is-2">
 				<h3 class="is-size-4 has-text-weight-bold">Effort</h3>
 				<p class="is-size-6 pt-2">Research and Design</p>
@@ -57,7 +56,7 @@
 			<div class="column is-7 py-6">
                 <img loading="lazy" decoding="async" src="/img/case-studies/florist-branding/colors-logo.webp" alt="assets"/>
             </div>
-			<div class="column is-4 stagger2">
+			<div class="column is-4">
                 <p class="is-size-4 mb-4 has-text-weight-bold">Logo Redesign</p>
 				<p class="is-size-5">The existing logo looks dated, but iconic and historic to the store location that was opened back in the 1960s.</p>
                 <br/>
