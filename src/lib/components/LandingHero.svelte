@@ -1,5 +1,5 @@
 <section class="landing-hero waves-wrapper is-medium m-0 py-0">
-    <div class="waves-layer">
+    <div class="waves-layer" aria-hidden="true">
         <svg width="1919" height="510" viewBox="0 0 1919 491" preserveAspectRatio="xMinYMin meet" class="is-hidden-mobile">
             <g transform="translate(12)">
               <g transform="translate(-12)">
@@ -18,11 +18,12 @@
                 <h1 class="is-size-1 is-family-secondary">Let's learn, design and build together.</h1>
                 <div class="subtitle py-2">Tutorials, Design and Development for the modern Web and Mobile.</div>
                 <div class="has-text-link mb-4 mt-2">
-                    <button class="button is-link is-medium btn btn-hover-effect p-2 m-2 stagger1" title="See Projects" style="transform: translate(0px, 0px); opacity: 1;" onclick="javascipt:scrollToSection('featuredProjects')">See Projects ›</button> 
-                    <button class="button is-outlined is-medium is-link btn p-2 m-2 stagger1" title="Contact" onclick="javascript:scrollToSection('contact')">Contact</button></div>
+                    <a class="button is-link is-medium btn btn-hover-effect p-2 m-2" href="#featuredProjects">See Projects ›</a>
+                    <a class="button is-outlined is-medium is-link btn p-2 m-2" href="#contact">Contact</a>
+                </div>
             </div>
         </div>
-        <div class="scroller mb-4 is-hidden-mobile">
+        <div class="scroller mb-4 is-hidden-mobile" aria-hidden="true">
           <svg  width="75" height="173" viewBox="0 0 75 173">
             <g id="scroll_down">
               <g fill="none" stroke="#fff" stroke-width="5">

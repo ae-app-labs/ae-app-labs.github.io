@@ -1,22 +1,20 @@
 <script>
 	import { fade } from 'svelte/transition'
-	import { page } from '$app/stores'
-	import StyleGuide from '$lib/components/StyleGuide.svelte'
-    import SeoMetaTags from '$lib/components/SEOMetaTags.svelte';
+	import StyleGuide from '#lib/components/StyleGuide.svelte'
+    import SeoMetaTags from '#lib/components/SEOMetaTags.svelte';
 </script>
 
 <SeoMetaTags
 	sectionName="Case Studies"
 	title="AE Branding"
 	description="Take a look at the history and the rebranding for AE and the designs that we have gone through."
-	pageUrl = {$page.url.pathname}
 	image="https://ae-app-labs.github.io/img/case-studies/ae-branding/ae_org_site_v3.png"
 	imageAlt="An image of website redesign screenshots"
 />
 
 <section class="section-header mb-4" transition:fade|global>
 	<div class="container py-4 fadeInUp">
-        <p class="is-size-1 is-family-secondary">The Brand of AE</p>
+        <h1 class="is-size-1 is-family-secondary">The Brand of AE</h1>
         <p class="is-size-4 stagger2 mt-4 tag is-link is-rounded">Branding</p>
 
 		<div class="mt-4">
@@ -27,7 +25,7 @@
 </section>
 
 <div class="my-4">
-	<img src="/img/case-studies/ae-branding/ae_org_site_v3.png" alt="Org Page Version 3" />
+	<img src="/img/case-studies/ae-branding/ae_org_site_v3.webp" alt="Org Page Version 3" />
 	<p class="is-size-5 has-text-centered mt-2">We recently redesigned our org page, shown above.</p>
 </div>
 
@@ -40,7 +38,7 @@
 		<p class="is-size-2 is-family-secondary mb-2">Evolution of the logo</p>
 		<div class="columns is-vcentered mt-4">
 			<div class="column is-4 has-text-centered">
-				<img src="/img/case-studies/ae-branding/ae_logo_v0.png" alt="first logo" class="fadeIn">
+				<img loading="lazy" decoding="async" src="/img/case-studies/ae-branding/ae_logo_v0.png" alt="first logo" class="fadeIn">
 			</div>
 			<div class="column is-4 is-centered-content is-offset-2 stagger2">
 				<p class="is-size-4 mb-4 has-text-weight-bold">The very First</p>
@@ -59,7 +57,7 @@
 		<div class="columns pt-6 pb-6 is-vcentered">
 			<div class="column is-3 is-offset-5">
 				<figure class="is-centered-content">
-					<img src="/img/case-studies/ae-branding/ae_logo_v1.jpg" alt="official version 1" class="fadeIn">
+					<img loading="lazy" decoding="async" src="/img/case-studies/ae-branding/ae_logo_v1.jpg" alt="official version 1" class="fadeIn">
 				</figure>
 			</div>
 			
@@ -94,14 +92,14 @@
 		</div>
 
 		<div>
-			<img src="/img/case-studies/ae-branding/billboard_roadside.jpg" alt="billboard" class="fadeIn">
+			<img loading="lazy" decoding="async" src="/img/case-studies/ae-branding/billboard_roadside.webp" alt="billboard" class="fadeIn">
 		</div>
 		<div class="columns pt-3">
 			<div class="column is-two-thirds is-hidden-mobile">
 				&nbsp;
 			</div>
 			<div class="column">
-				<img src="/img/case-studies/ae-branding/ae_logo_v2_bw.jpg" alt="redesign monochrome versions" class="fadeIn">
+				<img loading="lazy" decoding="async" src="/img/case-studies/ae-branding/ae_logo_v2_bw.jpg" alt="redesign monochrome versions" class="fadeIn">
 			</div>
 		</div>
 	</div>

@@ -1,16 +1,16 @@
 <script>
-    export let title = "";
-    export let id = ""
-    let open = false;
+    let { title = '', id = '', children } = $props();
+    let open = $state(false);
+    const contentId = $derived((id || title.replace(/W+/g, '-').toLowerCase()) + '-content');
     function toggle() {
         open = !open;
     }
 </script>
 
 <div class="accordion-item" id={id}>
-    <button class="accordion-title button is-primary is-dark is-large" on:click={toggle} aria-expanded={open} title="Expand/Collapse Section">
+    <button class="accordion-title button is-primary is-dark is-large" onclick={toggle} aria-expanded={open} aria-controls={contentId}>
         <span class="is-size-4">{title}</span>
-        <span class="accordion-arrow">
+        <span class="accordion-arrow" aria-hidden="true">
             <span class="arrow-circle">
                 {#if open}
                     <!-- Up Arrow SVG -->
@@ -27,8 +27,8 @@
         </span>
     </button>
     {#if open}
-        <div class="accordion-content">
-            <slot />
+        <div class="accordion-content" id={contentId}>
+            {@render children?.()}
         </div>
     {/if}
 </div>

@@ -1,23 +1,40 @@
 # ae-app-labs.github.io
-Organization Page for ae app labs
+Organization page for ae app labs.
 
-v3 of the site is built with SvelteKit and Bulma  
+v3 of the site is built with SvelteKit and Bulma, and prerendered to static HTML.
 
 ## Deployed at
-Current version deployed at https://ae-app-labs.github.io
+https://ae-app-labs.github.io
 
 ## Third Party Libraries and Frameworks
 - [Svelte](https://svelte.dev)
-- [Svelet Kit](https://kit.svelte.dev/)   
-- [Bulma](http://bulma.io/)  
-- [Glider.js](https://github.com/NickPiscitelli/Glider.js) 
+- [SvelteKit](https://svelte.dev/docs/kit)
+- [Bulma](https://bulma.io/)
+- Brand icons from [Simple Icons](https://simpleicons.org/) (CC0)
 
-## Commands
+## Development
+Requires Node 22.17 or newer.
+
 1. Clone the repository
 2. Run `npm install`
-3. Start in Dev mode with `npm run dev` or `npm run dev-host`
+3. Start the dev server with `npm run dev`
+4. `npm run build` writes the static site to `build/`; `npm run preview` serves it locally
 
-### export, update docs folder and create a commit
-`npm run update-docs -- "update message"`
+Notes:
+- SvelteKit is configured in `vite.config.js` (SvelteKit 3 no longer reads `svelte.config.js`).
+- Library imports use `#lib/...` (mapped in `package.json` under `imports`).
+- Global styles live in `src/styles/` and are compiled by Vite. Bulma variables are set in `main.scss`.
+- Site content (projects, tutorials, courses, case studies, privacy policies) lives in `src/lib/data/`.
+- The sitemap is generated at build time from the routes (`src/routes/sitemap.xml/+server.js`).
 
-Run `site_build.cmd` to build the latest version of the site and stage the commit.
+## Images
+Add images under `static/img/`, then run `npm run optimize-images`. It creates resized WebP copies
+and updates references in `src/` to use them. Originals are kept for social previews.
+
+## Deployment
+Pushes to `main` are built and published by `.github/workflows/deploy.yml`.
+This needs **Settings → Pages → Build and deployment → Source** set to **GitHub Actions**.
+
+The old flow (`site_build.cmd` / `npm run update-docs`, which commits the build into `docs/`) still works
+while the Pages source is "Deploy from a branch". Once the Actions source is enabled, the `docs/` folder
+and those scripts can be deleted.

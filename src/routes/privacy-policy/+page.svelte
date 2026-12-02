@@ -1,8 +1,7 @@
 <script>
-	import ContactForm from '$lib/components/ContactForm.svelte';
-	import { privacyPolicies } from '$lib/data/store.js'
-    
-    $: posts = $privacyPolicies
+	import ContactForm from '#lib/components/ContactForm.svelte';
+	import SeoMetaTags from '#lib/components/SEOMetaTags.svelte';
+	import { privacyPolicies } from '#lib/data/index.js';
 </script>
 
 <style>
@@ -11,15 +10,13 @@
 	}
 </style>
 
-<svelte:head>
-	<title>Privacy Policy</title>
-</svelte:head>
+<SeoMetaTags title="Privacy Policy" description="How the ae app labs website and its apps handle your data." />
 
 <section class="section">
 	<div class="container pr-4">
 		<div class="columns">
 			<div class="column is-3">
-				<div class="is-size-3 is-family-secondary section-title">Privacy Policy</div>
+				<h1 class="is-size-3 is-family-secondary section-title">Privacy Policy</h1>
 			</div>
 			<div class="column is-8">
 				<p class="subtitle has-text-weight-bold">Introduction</p>
@@ -71,14 +68,14 @@
 	<div class="container">
 		<div class="columns">
 			<div class="column is-3">
-				<div class="subtitle section-title">Privacy Policy for apps</div>	
+				<h2 class="subtitle section-title">Privacy Policy for apps</h2>	
 			</div>
 			<div class="column is-8">
 				<p class="is-size-5">Privacy policy for some apps are linked below.</p>
 				<br/>
 				<ul>
-					{#each posts as post}
-						<li class="mb-2"><a class="is-link" rel="prefetch" data-sveltekit-prefetch href="privacy-policy/{post.slug}">{post.title}</a></li>
+					{#each privacyPolicies as post (post.slug)}
+						<li class="mb-2"><a class="is-link" href="/privacy-policy/{post.slug}">{post.title}</a></li>
 					{/each}
 				</ul>
 			</div>

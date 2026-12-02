@@ -1,24 +1,24 @@
 <script>
-	import ContactForm from '$lib/components/ContactForm.svelte';
-	import RecentWork from '$lib/components/RecentWork.svelte';
-    import ReviewSubmitForm from '$lib/components/ReviewSubmitForm.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import ContactForm from '#lib/components/ContactForm.svelte';
+	import RecentWork from '#lib/components/RecentWork.svelte';
+    import ReviewSubmitForm from '#lib/components/ReviewSubmitForm.svelte';
+	import SeoMetaTags from '#lib/components/SEOMetaTags.svelte';
 	import { fade } from 'svelte/transition';
 </script>
 
-<svelte:head>
-	<title>ae app labs | About</title>
-</svelte:head>
+<SeoMetaTags title="About" description="ae app labs is an independent design studio focused on UI/UX research, web and app development, tutorials and courses." image="/img/site/banner_ae.webp" imageAlt="ae app labs banner" />
 
 <div transition:fade|global>
-	<img src="/img/site/banner_ae.png" alt="Bannner" />
+	<img src="/img/site/banner_ae.webp" alt="ae app labs banner" />
 </div>
 
-<section class="section section-about" id="section-about" name="section-about" >
+<section class="section section-about" id="section-about" >
 	<div class="container">
 		
 		<div class="columns fadeInUp" transition:fade|global>
 			<div class="column is-12">
-				<h3 class="is-size-2 is-family-secondary mb-4">Formed in 2005 as a personal project and now an independent design studio, ae app labs focuses on UI/UX research, web and app development.</h3><br />
+				<h1 class="is-size-2 is-family-secondary mb-4">Formed in 2005 as a personal project and now an independent design studio, ae app labs focuses on UI/UX research, web and app development.</h1><br />
 			</div>
 		</div>
 
@@ -56,17 +56,17 @@
 				<ul class="mt-2 mb-4 ">
 					<li>
 						<a href="https://www.uplabs.com/aeapplabs" class="is-link has-text-white" target="_blank" rel="noreferrer">
-							<span><i class="fas fa-external-link-alt has-text-white pr-2" aria-hidden="true"></i></span>
+							<span><Icon name="external-link" class="has-text-white pr-2" /></span>
 							Uplabs</a>
 					</li>
 					<li>
 						<a href="https://instagram.com/AeAppLabs" class="is-link has-text-white" target="_blank" rel="noreferrer">
-							<span><i class="fas fa-external-link-alt has-text-white pr-2" aria-hidden="true"></i></span>
+							<span><Icon name="external-link" class="has-text-white pr-2" /></span>
 							Instagram</a>
 					</li>
 					<li>
 						<a href="https://www.behance.net/midhunharikumar" class="is-link has-text-white" target="_blank" rel="noreferrer">
-							<span><i class="fas fa-external-link-alt has-text-white pr-2" aria-hidden="true"></i></span>
+							<span><Icon name="external-link" class="has-text-white pr-2" /></span>
 							Behance</a>
 					</li>
 				</ul>
@@ -77,7 +77,7 @@
 				<p>Educational and Research projects are available under AeAppLabs with open source licenses at 
 					<br/>
 					<a href="https://github.com/ae-app-labs" class="is-link has-text-white mt-2" target="_blank" rel="noreferrer">
-					<span><i class="fas fa-external-link-alt has-text-white pr-2" aria-hidden="true"></i></span>
+					<span><Icon name="external-link" class="has-text-white pr-2" /></span>
 					https://github.com/ae-app-labs</a>
 				</p>
 			</div>

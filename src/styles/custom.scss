@@ -26,6 +26,15 @@
     }
 }
 
+// Wide decorative SVGs must not widen the page on small screens
+// Bulma columns have negative side margins; give this unsectioned block the gutter a .section would
+.social-links {
+    padding-left: .75rem;
+    padding-right: .75rem;
+}
+.contact-form, .landing-hero {
+    overflow-x: clip;
+}
 .contact-form {
     display: flex;
     z-index: 0;
@@ -154,24 +163,47 @@
     color: #f3d55f; //lighten(#e2e41d, 50%);
 }
 
-// Slider
-.slider-section{
-    display: flex;
-    align-content: flex-start;
-    align-items: flex-end;
-
-    .slider-header {
-        margin-bottom: 2em;
+// Base behaviour
+html {
+    scroll-behavior: smooth;
+}
+// Keep in-page anchor targets clear of the navbar
+[id] {
+    scroll-margin-top: 4rem;
+}
+:focus-visible {
+    outline: 3px solid $brand-yellow-darker;
+    outline-offset: 2px;
+}
+main:focus {
+    outline: none;
+}
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: .5rem 1rem;
+    background: $brand-yellow-darker;
+    color: #0A1E26;
+    font-weight: 700;
+    &:focus {
+        top: 1rem;
     }
+}
+// A button that looks like a footer link
+.link-button {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    color: $brand-yellow;
+}
 
-    .glider-contain {
-        width: 70% !important;
-    }
-
-    figure {
-        margin: 0;
-        padding: 0;
-    }
+// Case studies carousel header
+.slider-header {
+    margin-bottom: 1em;
 }
 .about-services h4 {
     border-top: #f3d55f 1px solid;
@@ -183,7 +215,7 @@
     border-bottom: #f3d55f 1px solid;
 }
 .banner-bg{
-    background: url('/img/site/banner_bg.png') center no-repeat;
+    background: url('/img/site/banner_bg.webp') center no-repeat;
 }
 .play-overlay{
     width: 60px;
@@ -217,15 +249,6 @@
                 width: 100%;
                 margin: 0 !important;
             }
-        }
-    }
-    .slider-section {
-        flex-direction: column;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-
-        .glider-contain {
-            width: 100% !important;
         }
     }
     .contact-form {
@@ -303,5 +326,17 @@ $time-duration: (
     100% {
         opacity: 1;
         transform: translateZ(0);
+    }
+}
+
+// Respect the OS "reduce motion" setting: stop the looping waves and entrance animations
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
