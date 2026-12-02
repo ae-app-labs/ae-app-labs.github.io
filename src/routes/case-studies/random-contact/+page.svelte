@@ -190,7 +190,7 @@
                 </a>
 			</div>
             <div class="column is-4">
-                <a href="https://github.com/midhunhk/random-contact" name="Github Page" target="_blank" class="has-text-white" rel="noreferrer">
+                <a href="https://github.com/midhunhk/random-contact" target="_blank" class="has-text-white" rel="noreferrer">
                     <div class="explore-source-container">
                         <span class="icon mx-4"><Icon name="github" size="2em" class="has-text-white" /></span>
                         <span>Explore Source Code</span>

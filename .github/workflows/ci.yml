@@ -1,0 +1,37 @@
+name: CI
+
+# Checks and builds every pull request into main (including Dependabot's),
+# so a change that breaks the site fails here instead of after merging.
+# To block merging on failure, require the "Check and build" status check
+# in Settings → Rules → Rulesets (or Settings → Branches) for main.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check-and-build:
+    name: Check and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Svelte and JS type check
+        run: npm run check
+
+      - name: Build
+        run: npm run build

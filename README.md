@@ -19,6 +19,7 @@ Requires Node 22.17 or newer.
 2. Run `npm install`
 3. Start the dev server with `npm run dev`
 4. `npm run build` writes the static site to `build/`; `npm run preview` serves it locally
+5. `npm run check` runs `svelte-check`, the same check CI runs on pull requests
 
 Notes:
 - SvelteKit is configured in `vite.config.js` (SvelteKit 3 no longer reads `svelte.config.js`).
@@ -30,6 +31,10 @@ Notes:
 ## Images
 Add images under `static/img/`, then run `npm run optimize-images`. It creates resized WebP copies
 and updates references in `src/` to use them. Originals are kept for social previews.
+
+## CI
+`.github/workflows/ci.yml` runs `npm run check` and `npm run build` on every pull request into `main`,
+including Dependabot's. Make its **Check and build** check required in the branch rules so failures block merging.
 
 ## Deployment
 Pushes to `main` are built and published by `.github/workflows/deploy.yml`.

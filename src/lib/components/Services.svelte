@@ -25,7 +25,7 @@
                         <p>UI/UX Design</p>
                     </div>
                     <div class="column is-half service-tile service-tile-mobile">
-                        <svg xwidth="130.031" height="82.037" viewBox="0 0 130.031 82.037">
+                        <svg height="82.037" viewBox="0 0 130.031 82.037">
                             <g transform="translate(-202.459 -867)">
                               <g transform="translate(202.459 867)">
                                 <g fill="#1fa591" stroke="#1fa591" stroke-width="2">

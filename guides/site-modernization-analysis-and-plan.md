@@ -81,6 +81,7 @@ Status key: ✅ fixed · ⚠️ partly fixed or needs an action outside the code
 | M8 | Lazy loading and `decoding="async"` on images below the fold; YouTube player loads only on click | Faster first load | case study pages, `EmbedVideoCard.svelte` |
 | M9 | GitHub Pages deploy workflow | Replaces the Windows-only script and the committed build output | `.github/workflows/deploy.yml` |
 | M10 | Google Fonts loaded with `<link>` + `preconnect` instead of a CSS `@import` | Fonts no longer wait for the CSS to load first | `src/app.html` |
+| M11 | PR CI: `npm run check` (`svelte-check` with JS type checking, failing on warnings) and `npm run build` on every pull request into `main` | A dependency bump that breaks the build (like B1/B2) now fails its own PR, including Dependabot's | `.github/workflows/ci.yml`, `jsconfig.json`, `src/app.d.ts` |
 
 ## 4. Verification
 
@@ -111,6 +112,7 @@ tested by hand after deployment.
 | O4 | Send one test message from each form on the deployed site | Owner | See section 4 |
 | O5 | Review cookie consent: the banner uses *implied* consent with tracking enabled on page load | Owner | Likely non-compliant for EU visitors. Consider opt-in for analytics, and a smaller banner |
 | O6 | Optionally prune the original PNG/JPEG files that nothing references any more | Dev | Check for external hotlinks first (store listings, social posts) |
+| O7 | Make the **Check and build** CI check required for `main` (Settings → Rules → Rulesets, or Settings → Branches) | Repo admin | Without this, a failing check warns but doesn't block merging |
 
 ## 6. Plan
 
@@ -167,8 +169,8 @@ each of those paths leads to a clear action.
 - Every course page has a single primary call to action.
 
 ### Phase 4: Operations (afterwards)
-- [ ] Complete O1–O6.
-- [ ] Add `svelte-check` and a build check to CI for pull requests, so a dependency bump that breaks the build (like B1/B2) fails the Dependabot PR instead of reaching `main`.
+- [ ] Complete O1–O7.
+- [x] Add `svelte-check` and a build check to CI for pull requests, so a dependency bump that breaks the build (like B1/B2) fails the Dependabot PR instead of reaching `main` (M11).
 - [ ] Optionally add Playwright smoke tests (navigation, mobile menu, forms with the relay mocked).
 
 ## 7. Key files
