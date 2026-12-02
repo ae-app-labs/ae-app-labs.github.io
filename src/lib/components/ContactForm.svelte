@@ -140,6 +140,12 @@
 </div>
 
 <style>
+    /* Inputs use .has-text-dark; the select would otherwise inherit the page's light text color */
+    .select select,
+    .select option {
+        color: #1b4353;
+        background-color: #fff;
+    }
     .sent-check {
         display: block;
         margin: 0 auto var(--space-4);
