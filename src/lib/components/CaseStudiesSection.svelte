@@ -92,12 +92,17 @@
 		flex: 1;
 		min-width: 0;
 		margin: 0;
-		padding: 0 0 0.75rem;
+		padding: 0;
 		list-style: none;
 		overflow-x: auto;
 		scroll-snap-type: x mandatory;
 		overscroll-behavior-x: contain;
-		scrollbar-width: thin;
+		/* No visible scrollbar: the arrow buttons move it, touch users swipe,
+		   and tabbing to a card's link scrolls that card into view. */
+		scrollbar-width: none;
+	}
+	.carousel-track::-webkit-scrollbar {
+		display: none;
 	}
 	.carousel-item {
 		flex: 0 0 85%;
@@ -132,8 +137,8 @@
 		opacity: 0.3;
 		cursor: default;
 	}
-	/* Touch devices swipe the track; buttons are for pointer users */
-	@media (min-width: 769px) {
+	/* Touch devices swipe the track; mouse and trackpad users get buttons at any width */
+	@media (hover: hover) and (pointer: fine) {
 		.carousel-button {
 			display: inline-flex;
 		}

@@ -43,6 +43,7 @@ Status key: ✅ fixed · ⚠️ partly fixed or needs an action outside the code
 | B1 | Kit 3 no longer reads `svelte.config.js`; the build failed with `config_file_unsupported` | `main` could not be built after the Dependabot bump to `@sveltejs/kit` 3.2.0. The live site was an older build in `docs/` | Config moved into `vite.config.js`; `svelte.config.js` deleted | ✅ |
 | B2 | Kit 3 removed the `$lib` alias (`module_removed_lib`) | Every import of shared code failed | `"imports": { "#lib/*": "./src/lib/*" }` in `package.json`; all imports switched to `#lib/...` | ✅ |
 | B3 | Endpoints don't inherit the layout's `prerender` | `/privacy-policy/<slug>.json` files were not written to the build | `export const prerender = true` on the endpoint, with `entries()` | ✅ |
+| B4 | The deployed site crashes while starting up its JavaScript: the Navbar reads `$page.url.pathname` from the old `$app/stores` and throws `Cannot read properties of undefined (reading 'pathname')` | On the live site no component start-up code runs: the case studies carousel (Glider) is never created, so its cards stack vertically; the mobile menu doesn't open; the contact form can't send | The Navbar uses `$app/state`; the carousel is plain CSS scroll-snap and works even without JavaScript. The fix reaches the live site once this branch is deployed | ✅ (in branch) |
 
 ### 3.2 Bugs
 
@@ -74,7 +75,7 @@ Status key: ✅ fixed · ⚠️ partly fixed or needs an action outside the code
 | M2 | Replaced the readable stores with plain data exports | The data is static and prerendered, so stores added nothing | `src/lib/data/index.js` (`store.js` deleted) |
 | M3 | Moved the shared navigation and social links into one module | They were duplicated in the Navbar and the Footer | `src/lib/data/site.js` |
 | M4 | Inline `Icon` component | Icons no longer depend on a third-party script; less JavaScript | `src/lib/components/Icon.svelte`, `src/lib/icons/brand-icons.js` |
-| M5 | CSS scroll-snap carousel | Removes Glider, its double load and the 1-second start-up timer | `CaseStudiesSection.svelte` |
+| M5 | CSS scroll-snap carousel | Removes Glider, its double load and the 1-second start-up timer; the layout no longer depends on JavaScript running (see B4) | `CaseStudiesSection.svelte` |
 | M6 | Sass compiled by Vite | No manual `css-build` step; hashed file names replace the hard-coded `?t=` cache-buster | `src/styles/`, `vite.config.js` |
 | M7 | `npm run optimize-images` | WebP copies capped at 1920px wide; references in `src` updated; originals kept for social previews | `scripts/optimize-images.mjs` |
 | M8 | Lazy loading and `decoding="async"` on images below the fold; YouTube player loads only on click | Faster first load | case study pages, `EmbedVideoCard.svelte` |
@@ -89,6 +90,7 @@ These checks ran on a production build served with `vite preview`:
 - The output contains every page, `404.html`, `sitemap.xml` (20 URLs) and all six `privacy-policy/*.json` files.
 - On the home page, the "See Projects" anchor scrolls to the section and stops just below the navbar.
 - No images fail to load. The carousel scrolls, and its buttons are disabled at each end.
+- The carousel shows one row of cards at 375px, 768px and 1280px wide, including after client-side navigation back to the home page. Arrow buttons appear for mouse and trackpad users at any width; touch users swipe.
 - Tutorial order stays the same through a Home → Tutorials → Home navigation cycle.
 - At phone width (375px) the page no longer scrolls sideways. The menu opens, closes after navigating, and sets `aria-expanded` correctly.
 - A tutorial's iframe is created only after clicking play.
