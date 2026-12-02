@@ -1,25 +1,27 @@
 <script>
-    import { page } from '$app/stores';
+	import { page } from '$app/state';
 </script>
-  
+
+<svelte:head>
+	<title>{page.status === 404 ? 'Page not found' : 'Something went wrong'} | ae app labs</title>
+	<meta name="robots" content="noindex" />
+</svelte:head>
+
 <section class="section">
-    <div class="container">
-        {#if $page.status == 404} <!-- Used '==' instead of '===' to match string/number status code (just to be sure) -->
-            <div class="has-text-centered">
-                <p class="is-size-1 is-family-secondary my-4">Oops! That is a 404.</p>
-                <p>{$page.error.message}</p>
-                <p class="my-2">
-                    It looks like the page you are looking for does not exist. Please use the links below.
-                </p>
-            </div>
-        {:else}
-            <p class="is-size-1">
-                {$page.error.message} {$page.status}
-            </p>
-        {/if}
-        
-        <div class="py-4 has-text-centered">
-            <a href="/" class="button is-warning is-rounded">Take me home</a>
-        </div>
-    </div>
+	<div class="container has-text-centered">
+		{#if page.status === 404}
+			<h1 class="is-size-1 is-family-secondary my-4">Oops! That is a 404.</h1>
+			<p class="my-2">The page you are looking for does not exist or has moved.</p>
+		{:else}
+			<h1 class="is-size-2 is-family-secondary my-4">Something went wrong ({page.status})</h1>
+			<p class="my-2">{page.error?.message}</p>
+		{/if}
+
+		<div class="buttons is-centered py-4">
+			<a href="/" class="button is-warning is-rounded">Take me home</a>
+			<a href="/tutorials" class="button is-link is-outlined is-rounded">Tutorials</a>
+			<a href="/courses" class="button is-link is-outlined is-rounded">Courses</a>
+			<a href="/projects" class="button is-link is-outlined is-rounded">Projects</a>
+		</div>
+	</div>
 </section>

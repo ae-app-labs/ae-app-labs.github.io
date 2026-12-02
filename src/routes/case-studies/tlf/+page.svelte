@@ -1,7 +1,7 @@
 <script>
+	import Icon from '#lib/components/Icon.svelte';
 	import { fade } from 'svelte/transition'
-	import { page } from '$app/stores'
-    import SeoMetaTags from '$lib/components/SEOMetaTags.svelte'
+    import SeoMetaTags from '#lib/components/SEOMetaTags.svelte'
 
 </script>
 
@@ -9,10 +9,8 @@
 	sectionName="Case Studies"
 	title="The Lotus Foundation"
 	description="The design and development of the website for The Lotus Foundation, a non profit organization."
-	pageUrl = {$page.url.pathname}
 	image="https://ae-app-labs.github.io/img/case-studies/tlf/tlf_web_export.png"
 	imageAlt="An image of website redesign screenshots"
-	keywords="redesign"
 />
 
 <style>
@@ -21,7 +19,7 @@
 
 <section class="section section-header banner-bg my-0 py-0 " transition:fade|global>
 	<div class="container py-4 fadeInUp">
-		<p class="is-size-1 is-family-secondary">The Lotus Foundation</p>
+		<h1 class="is-size-1 is-family-secondary">The Lotus Foundation</h1>
         <p class="is-size-4 stagger1">UI/UX Web Design &amp; Development</p>
 
 		<div class="columns mt-4">
@@ -53,7 +51,7 @@
 				<h3 class="is-size-4 has-text-weight-bold">Website</h3>
 				<p class="is-size-6 pt-2 has-text-link-dark">
 					<a href="https://www.thelotusfoundation.org/" target="_blank" class="button is-link" rel="noreferrer">
-						Visit the TLF Website <i class="fas fa-external-link-alt ml-2"></i>
+						Visit the TLF Website <Icon name="external-link" class="ml-2" />
 					</a>
 				</p>
 			</div>
@@ -62,7 +60,7 @@
 </section>
 
 <div class="my-0">
-	<img src="/img/case-studies/tlf/tlf_web_export.png" alt="Org Page Version 3" />
+	<img src="/img/case-studies/tlf/tlf_web_export.webp" alt="Org Page Version 3" />
 
 </div>
 
@@ -70,7 +68,7 @@
 	<div class="container">
 		<div class="columns is-vcentered">
 			<div class="column is-half">
-                <img src="/img/case-studies/tlf/tlf_assets.png" alt="assets"/>
+                <img loading="lazy" decoding="async" src="/img/case-studies/tlf/tlf_assets.webp" alt="assets"/>
             </div>
 			<div class="column is-4 is-offset-1 stagger2">
                 <p class="is-size-4 mb-4 has-text-weight-bold">Logo &amp; Palette</p>
@@ -85,7 +83,7 @@
 
 <!-- Section - Wireframe -->
 <section class="section section-full-width">
-    <img src="/img/case-studies/tlf/tlf_wireframes.png" alt="wireframes" />
+    <img loading="lazy" decoding="async" src="/img/case-studies/tlf/tlf_wireframes.webp" alt="wireframes" />
 </section>
 
 <section class="section anim-section mt-2 mb-6">
@@ -105,7 +103,7 @@
 
 <!-- Section - Mockups -->
 <section class="section anim-section section-full-width">
-    <img src="/img/case-studies/tlf/tlf_mockups.png" alt="mockups" />
+    <img loading="lazy" decoding="async" src="/img/case-studies/tlf/tlf_mockups.webp" alt="mockups" />
 </section>
 
 <section class="section anim-section mt-2 mb-6">
@@ -125,7 +123,7 @@
 
 <!-- Section - Design Process -->
 <section class="section anim-section section-full-width has-text-centered design-process-bg">
-    <img src="/img/case-studies/tlf/tlf_design.jpg" alt="design" />
+    <img loading="lazy" decoding="async" src="/img/case-studies/tlf/tlf_design.webp" alt="design" />
 </section>
 
 <section class="section anim-section mt-2">
@@ -144,7 +142,7 @@
 
 <!-- Section - Mission -->
 <section class="section anim-section section-full-width">
-    <img src="/img/case-studies/tlf/section_mission.png" alt="mission section" />
+    <img loading="lazy" decoding="async" src="/img/case-studies/tlf/section_mission.webp" alt="mission section" />
 </section>
 
 <section class="section anim-section mt-2 mb-6">
@@ -165,7 +163,7 @@
 
 <!-- Section - Final Design -->
 <section class="section anim-section section-full-width">
-    <img src="/img/case-studies/tlf/tlf_final_design.jpg" alt="final design" />
+    <img loading="lazy" decoding="async" src="/img/case-studies/tlf/tlf_final_design.webp" alt="final design" />
 </section>
 
 <section class="section anim-section mt-2">
@@ -190,7 +188,7 @@
 				<form target="_blank" action="https://www.thelotusfoundation.org">
 					<button class="button is-warning is-medium p-2 btn btn-hover-effect">
 						<span>Visit Project</span>
-						<i class="fa fa-external-link-alt mx-2" aria-hidden="true"></i>
+						<Icon name="external-link" class="mx-2" />
 					</button>
 				</form>
 			</div>

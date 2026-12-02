@@ -1,18 +1,19 @@
 <script>
-    import Project from './Project.svelte'
-    export let sectionData
+	import Project from './Project.svelte';
 
-    $: projects = $sectionData.projects
+	let { category } = $props();
 </script>
 
-<div id="projects-{$sectionData.category}" name="projects-{$sectionData.category}">
-    <div class="is-size-3 my-4 py-4 is-family-secondary fadeInUp">{$sectionData.categoryTitle}</div>
-    
-    <div class="columns is-multiline" >
-        {#each projects as project (project.id)}
-            <div class="column is-half">
-                <Project projectData={project}/>
-            </div>
-        {/each}
-    </div>
-</div>
+<section id="projects-{category.category}" aria-labelledby="projects-{category.category}-title">
+	<h2 id="projects-{category.category}-title" class="is-size-3 my-4 py-4 is-family-secondary fadeInUp">
+		{category.categoryTitle}
+	</h2>
+
+	<div class="columns is-multiline">
+		{#each category.projects as project (project.id)}
+			<div class="column is-half">
+				<Project projectData={project} />
+			</div>
+		{/each}
+	</div>
+</section>

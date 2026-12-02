@@ -1,15 +1,14 @@
 <script>
     import { fade } from 'svelte/transition'
-	import Accordion from '$lib/components/Accordion.svelte';
+	import Accordion from '#lib/components/Accordion.svelte';
+	import SeoMetaTags from '#lib/components/SEOMetaTags.svelte';
 </script>
 
-<svelte:head>
-	<title>ae app labs | Courses | Java Spring Microservices</title>
-</svelte:head>
+<SeoMetaTags sectionName="Courses" title="Java Spring Microservices Course" description="A 3-month hands-on course from core Java to Spring Boot REST APIs, JPA, security and microservices with Spring Cloud and Docker." />
 
 <section class="section-header banner-bg" transition:fade|global>
 	<div class="container py-6 fadeInUp">
-        <p class="is-size-2 is-family-secondary">Java Spring Microservices Course</p>
+        <h1 class="is-size-2 is-family-secondary">Java Spring Microservices Course</h1>
         <p class="is-size-4 stagger2 mt-4"><span class="tag is-primary">Development</span></p>
 	</div>
 </section>

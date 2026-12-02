@@ -1,21 +1,20 @@
 <script>
+	import Icon from '#lib/components/Icon.svelte';
 	import { fade } from 'svelte/transition'
-	import { page } from '$app/stores'
-    import SeoMetaTags from '$lib/components/SEOMetaTags.svelte'
+    import SeoMetaTags from '#lib/components/SEOMetaTags.svelte'
 </script>
 
 <SeoMetaTags
 	sectionName="Case Studies"
 	title="Van Belle Flowers Branding"
 	description="Concept rebranding for a local flower shop"
-	pageUrl = {$page.url.pathname}
 	image="https://ae-app-labs.github.io/img/case-studies/florist-branding/vb-banner.png"
 	imageAlt="A banner image with a stylyzed screenshot of a web page and tools used"
 />
 
 <section class="section section-header banner-bg my-0 py-0 " transition:fade|global>
 	<div class="container py-4 fadeInUp">
-        <p class="is-size-1 is-family-secondary">Van Belle Florals</p>
+        <h1 class="is-size-1 is-family-secondary">Van Belle Florals</h1>
         <p class="is-size-4 stagger1">Re-Branding Concept</p>
 
 		<div class="columns mt-4">
@@ -40,7 +39,7 @@
 				<h3 class="is-size-4 has-text-weight-bold">Presentation</h3>
 				<p class="is-size-6 pt-2 has-text-link-dark">
 					<a href="https://www.behance.net/gallery/197383145/Florist-Website-and-Branding" target="_blank" class="button is-link" rel="noreferrer">
-						Visit Behance <i class="fas fa-external-link-alt ml-2"></i>
+						Visit Behance <Icon name="external-link" class="ml-2" />
 					</a>
 				</p>
 			</div>
@@ -49,14 +48,14 @@
 </section>
 
 <div class="my-0">
-    <img src="/img/case-studies/florist-branding/vb-banner.png" alt="Branding" />
+    <img src="/img/case-studies/florist-branding/vb-banner.webp" alt="Branding" />
 </div>
 
 <section class="section py-0" style="background-color: white; color: black">
 	<div class="container">
 		<div class="columns is-vcentered">
 			<div class="column is-7 py-6">
-                <img src="/img/case-studies/florist-branding/colors-logo.png" alt="assets"/>
+                <img loading="lazy" decoding="async" src="/img/case-studies/florist-branding/colors-logo.webp" alt="assets"/>
             </div>
 			<div class="column is-4 stagger2">
                 <p class="is-size-4 mb-4 has-text-weight-bold">Logo Redesign</p>
@@ -96,7 +95,7 @@
                 <p class="is-size-6">Most importantly the awards and accolades are displayed prominently as social proof, instead of being hidden away in an about us page.</p>
             </div>
             <div class="column is-8">
-                <img src="/img/case-studies/florist-branding/home-hero.jpg" alt="home">
+                <img loading="lazy" decoding="async" src="/img/case-studies/florist-branding/home-hero.webp" alt="home">
             </div>
         </div>
     </div>
@@ -104,7 +103,7 @@
     <div class="container">
         <div class="columns">
             <div class="column is-8">
-                <img src="/img/case-studies/florist-branding/home-products.jpg" alt="products">
+                <img loading="lazy" decoding="async" src="/img/case-studies/florist-branding/home-products.webp" alt="products">
             </div>
             <div class="column is-4">
                 <p class="is-size-4 mb-4 has-text-weight-bold">Products section</p>
@@ -119,7 +118,7 @@
 </section>
 
 <div class="my-0">
-    <img src="/img/case-studies/florist-branding/mobile.jpg" alt="Mobile" />
+    <img loading="lazy" decoding="async" src="/img/case-studies/florist-branding/mobile.webp" alt="Mobile" />
     <div class="container">
         <div class="columns is-vcentered">
             <div class="column is-8 is-offset-2">
@@ -132,5 +131,5 @@
 </div>
 
 <div class="my-0 py-0">
-    <img src="/img/case-studies/florist-branding/brand.jpg" alt="Branding" />
+    <img loading="lazy" decoding="async" src="/img/case-studies/florist-branding/brand.webp" alt="Branding" />
 </div>

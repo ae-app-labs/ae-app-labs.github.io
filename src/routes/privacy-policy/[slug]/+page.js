@@ -1,13 +1,13 @@
-import { redirect } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
+import { findPrivacyPolicy, privacyPolicies } from '#lib/data/index.js';
 
-export const load = async ({ fetch, params}) => {
-	const res = await fetch(`/privacy-policy/${params.slug}.json`)
-	const policy = await res.json()
+/** Prerender one page per app policy. */
+export const entries = () => privacyPolicies.map((policy) => ({ slug: policy.slug }));
 
-	if(res.ok) {
-		return {
-			policy
-		}
-	} 
-	redirect(301, '/privacy-policy');
-}
+export const load = ({ params }) => {
+	const policy = findPrivacyPolicy(params.slug);
+	if (!policy) {
+		error(404, 'Privacy policy not found');
+	}
+	return { policy };
+};

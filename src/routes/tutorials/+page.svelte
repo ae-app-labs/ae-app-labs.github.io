@@ -1,35 +1,36 @@
 <script>
-	import EmbedVideoCard from '$lib/components/EmbedVideoCard.svelte';
-	import { tutorials } from '$lib/data/store.js'
+	import EmbedVideoCard from '#lib/components/EmbedVideoCard.svelte';
+	import SeoMetaTags from '#lib/components/SEOMetaTags.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import { tutorials } from '#lib/data/index.js';
 	import { fade } from 'svelte/transition';
-
-	$: tutorialsData = $tutorials.data
 </script>
 
-<svelte:head>
-	<title>ae app labs | Tutorials</title>
-</svelte:head>
+<SeoMetaTags
+	title="Tutorials"
+	description="Free video tutorials on UI design and front-end development, from wireframes to complete landing pages."
+/>
 
 <section class="section" transition:fade|global>
-    <div class="container content">
-        <div class="columns">
-            <div class="column is-5 fadeInUp">
-                <p class="is-size-3 is-family-secondary">Design and Development Tutorials</p>
-                <p class="subtitle">See a list of curated video tutorials hosted on Youtube. These range from tutorials on UI design, to complete landing page development.</p>
-                <p class="is-size-4 pt-4">
-                    <a href="https://www.youtube.com/@aeapplabs" class="button is-link is-medium" target="_blank" rel="noreferrer"> 
-						Visit Channel 
-						<i class="fas fa-external-link-alt has-text-black pl-2" aria-hidden="true"></i>
+	<div class="container content">
+		<div class="columns">
+			<div class="column is-5 fadeInUp">
+				<h1 class="is-size-3 is-family-secondary">Design and Development Tutorials</h1>
+				<p class="subtitle">
+					See a list of curated video tutorials hosted on YouTube. These range from tutorials on UI design to complete landing page development.
+				</p>
+				<p class="is-size-4 pt-4">
+					<a href="https://www.youtube.com/@aeapplabs" class="button is-link is-medium" target="_blank" rel="noreferrer">
+						Visit Channel <Icon name="external-link" class="ml-2" />
 					</a>
-                </p>
-            </div>
-            <div class="column is-7">
-                <!-- Loop through the tutorials array in reverse order so that the latest video is shown first-->
-                {#each tutorialsData.reverse() as tutorial, index (tutorial.id)}
-                    <EmbedVideoCard {tutorial} {index} />
-                {/each}
-                <!-- End videos list column -->
-            </div>
-        </div>
-    </div>
+				</p>
+			</div>
+			<div class="column is-7">
+				<!-- Newest first -->
+				{#each tutorials as tutorial, index (tutorial.id)}
+					<EmbedVideoCard {tutorial} highlighted={index === 0} />
+				{/each}
+			</div>
+		</div>
+	</div>
 </section>

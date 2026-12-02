@@ -1,21 +1,20 @@
 <script>
+	import Icon from '#lib/components/Icon.svelte';
 	import { fade } from 'svelte/transition'
-	import { page } from '$app/stores'
-    import SeoMetaTags from '$lib/components/SEOMetaTags.svelte'
+    import SeoMetaTags from '#lib/components/SEOMetaTags.svelte'
 </script>
 
 <SeoMetaTags
 	sectionName="Case Studies"
 	title="Silverback Branding"
 	description="The branding of a Youtube Gaming Channel."
-	pageUrl = {$page.url.pathname}
 	image="https://ae-app-labs.github.io/img/case-studies/silverback-gaming/sb-banner.png"
 	imageAlt="A banner image which is dark and having the words 'Silverback Gaming' on it"
 />
 
 <section class="section section-header banner-bg my-0 py-0 " transition:fade|global>
 	<div class="container py-4 fadeInUp">
-		<p class="is-size-1 is-family-secondary">Silverback Gaming</p>
+		<h1 class="is-size-1 is-family-secondary">Silverback Gaming</h1>
         <p class="is-size-4 stagger1">Branding &amp; Web Development</p>
 
 		<div class="columns mt-4">
@@ -47,7 +46,7 @@
 				<h3 class="is-size-4 has-text-weight-bold">Websites</h3>
 				<p class="is-size-6 pt-2 has-text-link-dark">
 					<a href="https://www.youtube.com/@silverback_gaming" target="_blank" class="button is-link" rel="noreferrer">
-						Visit the Youtube Channel <i class="fas fa-external-link-alt ml-2"></i>
+						Visit the Youtube Channel <Icon name="external-link" class="ml-2" />
 					</a>
 				</p>
 			</div>
@@ -56,14 +55,14 @@
 </section>
 
 <div class="my-0">
-	<img src="/img/case-studies/silverback-gaming/sb-banner.png" alt="Branding" />
+	<img src="/img/case-studies/silverback-gaming/sb-banner.webp" alt="Branding" />
 </div>
 
 <section class="section anim-section">
 	<div class="container">
 		<div class="columns is-vcentered">
 			<div class="column is-6">
-                <img src="/img/case-studies/silverback-gaming/color-palette.png" alt="assets"/>
+                <img loading="lazy" decoding="async" src="/img/case-studies/silverback-gaming/color-palette.png" alt="assets"/>
             </div>
 			<div class="column is-5 is-offset-1 py-4">
                 <p class="is-size-4 mb-4 has-text-weight-bold">Color Palette</p>
@@ -109,7 +108,7 @@
 				</p>
             </div>
 			<div class="column is-5 is-offset-1 stagger2">
-				<img src="/img/case-studies/silverback-gaming/channel-logo.png" alt="assets"/>
+				<img loading="lazy" decoding="async" src="/img/case-studies/silverback-gaming/channel-logo.webp" alt="assets"/>
 			</div>
 		</div>
 	</div>
@@ -123,7 +122,7 @@
 	<div class="container">
 		<div class="columns is-vcentered">
 			<div class="column is-5">
-                <img src="/img/case-studies/silverback-gaming/typography.png" alt="assets"/>
+                <img loading="lazy" decoding="async" src="/img/case-studies/silverback-gaming/typography.webp" alt="assets"/>
             </div>
 			<div class="column is-5 is-offset-1 stagger2">
 				<p class="is-size-4 mb-4 has-text-weight-bold">Typography</p>
@@ -140,7 +139,7 @@
 </section>
 
 <div class="my-4">
-	<img src="/img/case-studies/silverback-gaming/merch.png" alt="Branding" />
+	<img loading="lazy" decoding="async" src="/img/case-studies/silverback-gaming/merch.webp" alt="Branding" />
 </div>
 
 <section class="section anim-section">
@@ -151,7 +150,7 @@
 				<p>The branding assets have been rolled out to the Youtube Channel. Up Next is design and development of a webpage for Silverback Gaming.</p>
 			</div>
 			<div class="column is-5">
-                <img src="/img/case-studies/silverback-gaming/sb-icon.svg" alt="assets"/>
+                <img loading="lazy" decoding="async" src="/img/case-studies/silverback-gaming/sb-icon.svg" alt="assets"/>
             </div>
 		</div>
 	</div>

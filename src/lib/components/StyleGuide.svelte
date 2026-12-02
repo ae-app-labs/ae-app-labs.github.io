@@ -1,3 +1,6 @@
+<script>
+	import Icon from './Icon.svelte';
+</script>
 
 <div class="py-2  has-background-grey-darker">
     <div class="section">
@@ -62,18 +65,18 @@
             </div>
             <div class="column is-3">
                 <p class="my-2">
-                    <!-- svelte-ignore a11y-missing-attribute -->
+                    <!-- svelte-ignore a11y_missing_attribute -->
                     <a class="is-link">Page Link</a>
                 </p>
                 <p class="my-2">
-                    <!-- svelte-ignore a11y-missing-attribute -->
+                    <!-- svelte-ignore a11y_missing_attribute -->
                     <a class="is-link">
-                    Read Article <i class="fa fa-arrow-right ml-2" aria-hidden="true"></i></a>
+                    Read Article <Icon name="arrow-right" class="ml-2" /></a>
                 </p>
                 <p class="my-2">
-                    <!-- svelte-ignore a11y-missing-attribute -->
+                    <!-- svelte-ignore a11y_missing_attribute -->
                     <a class="has-text-white mt-2">
-                        <span><i class="fas fa-external-link-alt has-text-white pr-2" aria-hidden="true"></i></span>
+                        <span><Icon name="external-link" class="has-text-white pr-2" /></span>
                         External Link
                     </a>
                 </p>
