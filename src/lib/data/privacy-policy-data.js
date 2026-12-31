@@ -46,6 +46,7 @@ const privacyPolicyData = [
 				Random Contact reads your contacts and labels to show you a random contact.
 				This happens on your phone, and the app does not send them to us or anyone else.
 				Groups you create, including which contacts are in them, are saved on your phone.
+				If you use Android's backup, your groups and settings may also be saved to your Google account.
 			</p>
 			<br />
 			<p>
